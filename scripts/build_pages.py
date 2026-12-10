@@ -8,7 +8,7 @@ from PIL import Image, ImageOps
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PDF = ROOT / "01_PACC_full.pdf"
-OUT = ROOT / "docs" / "pages"
+OUT = ROOT / "app" / "pages"
 DPI = 200
 PAD = 24  # px of white kept around the music after trimming the margins
 
