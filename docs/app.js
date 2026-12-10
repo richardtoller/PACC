@@ -7,17 +7,6 @@
   const search = $("search"), list = $("list"), empty = $("empty");
   const scroller = $("scroller"), pagesEl = $("pages");
 
-  // ---------- Theme ----------
-  const root = document.documentElement;
-  const savedTheme = localStorage.getItem("theme");
-  if (savedTheme ? savedTheme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) {
-    root.classList.add("dark");
-  }
-  $("themeBtn").onclick = () => {
-    root.classList.toggle("dark");
-    localStorage.setItem("theme", root.classList.contains("dark") ? "dark" : "light");
-  };
-
   // ---------- Search ----------
   // Lower-case, strip accents and punctuation (so "jacobs" matches "Jacob's").
   const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")

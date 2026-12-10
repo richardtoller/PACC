@@ -5,19 +5,8 @@
   --text: #1d1b19;
   --muted: #6b645c;
   --line: #e6e0d6;
-  --page-filter: none;
   color-scheme: light;
 }
-:root.dark {
-  --bg: #121212;
-  --card: #1c1c1c;
-  --text: #ece8e2;
-  --muted: #9d968d;
-  --line: #2c2c2c;
-  --page-filter: invert(0.92);
-  color-scheme: dark;
-}
-
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body {
@@ -48,7 +37,6 @@ body {
   cursor: pointer;
 }
 .icon-btn:active { background: rgba(255,255,255,.18); }
-#themeBtn { font-size: 22px; }
 
 .search-wrap {
   position: sticky; top: calc(env(safe-area-inset-top) + 60px); z-index: 9;
@@ -90,7 +78,7 @@ mark { background: #ffe27a; color: #000; border-radius: 2px; }
 .pages { margin: 0 auto; padding: 6px 0; }
 .pages img {
   display: block; width: 100%; height: auto;
-  margin: 0 auto 6px; background: #fff; filter: var(--page-filter);
+  margin: 0 auto 6px; background: #fff;
   box-shadow: 0 1px 3px rgba(0,0,0,.15);
 }
 .carol-nav {

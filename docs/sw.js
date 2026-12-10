@@ -1,5 +1,5 @@
 // Offline support: cache the app shell and every score page.
-const CACHE = "pacc-carols-v1";
+const CACHE = "pacc-carols-v2";
 const FILES = [
   "./", "index.html", "style.css", "app.js", "carols.js", "page-sizes.js", "manifest.json",
   "icon.svg", "icon-192.png", "icon-512.png",

@@ -8,7 +8,7 @@ The app lives in `docs/` and is a plain static web app (no build tools or server
   Press Enter to open the top result.
 - **Read** a carol's pages one under another. Pinch or use **− / +** to zoom, and use the
   **Previous / Next** buttons at the bottom to step through the book (arrow keys also work).
-- **Dark mode** with the ◐ button. The screen stays awake while a score is open.
+- The screen stays awake while a score is open.
 - **Works offline** once opened, and can be added to the phone's home screen
   ("Add to Home Screen" in Safari, "Install app" in Chrome).
 
