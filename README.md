@@ -6,7 +6,7 @@ The app lives in `docs/` and is a plain static web app (no build tools or server
 
 - **Search** by carol number (`12`), title (`jacobs well`) or words of the first line (`shepherds watched`).
   Press Enter to open the top result.
-- **Read** a carol's pages one under another. Pinch or use **− / +** to zoom.
+- **Read** a carol's pages one under another. Pinch to zoom.
 - The screen stays awake while a score is open.
 - **Works offline** once opened, and can be added to the phone's home screen
   ("Add to Home Screen" in Safari, "Install app" in Chrome).

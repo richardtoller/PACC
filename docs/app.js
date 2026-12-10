@@ -97,9 +97,6 @@
     scroller.scrollTop = contentY * ratio - ay;
     localStorage.setItem("zoom", String(zoom));
   }
-  // Buttons zoom around the top-left of the view, so the start of a line stays visible.
-  $("zoomIn").onclick = () => applyZoom(zoom * 1.25, 0, 0);
-  $("zoomOut").onclick = () => applyZoom(zoom / 1.25, 0, 0);
 
   // Pinch-to-zoom on the score only (keeps the toolbar a fixed size).
   let pinch = null;
