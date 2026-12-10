@@ -132,15 +132,6 @@
 
   const pageSrc = (p) => `pages/p${String(p).padStart(2, "0")}.png`;
 
-  function navButton(btn, c, label, cls) {
-    btn.className = `nav-btn ${cls}`;
-    btn.disabled = !c;
-    if (c) {
-      btn.innerHTML = `<small>${label}</small>${c.n}. ${esc(c.title)}`;
-      btn.onclick = () => { location.replace(`#/carol/${c.n}`); };
-    }
-  }
-
   function openCarol(c) {
     current = c;
     $("scoreTitle").textContent = `${c.n}. ${c.title}`;
@@ -151,16 +142,11 @@
       imgs.push(`<img src="${pageSrc(p)}" width="${w}" height="${h}" alt="${esc(c.title)}, page ${p - c.pages[0] + 1}" ${p > c.pages[0] ? 'loading="lazy"' : ""}>`);
     }
     pagesEl.innerHTML = imgs.join("");
-    const i = carols.indexOf(c);
-    navButton($("prevBtn"), carols[i - 1], "‹ Previous", "prev");
-    navButton($("nextBtn"), carols[i + 1], "Next ›", "next");
     library.hidden = true;
     viewer.hidden = false;
     applyZoom(zoom);
     scroller.scrollTop = 0;
     scroller.scrollLeft = 0;
-    // Preload neighbouring carols' first pages.
-    [carols[i - 1], carols[i + 1]].forEach((n) => { if (n) new Image().src = pageSrc(n.pages[0]); });
     requestWakeLock();
   }
 
@@ -188,13 +174,9 @@
   let cameFromList = false;
   list.addEventListener("click", () => { cameFromList = true; });
 
-  // Arrow keys on desktop / Bluetooth page turners.
+  // Escape returns to the list on desktop.
   addEventListener("keydown", (e) => {
-    if (!current || e.target === search) return;
-    const i = carols.indexOf(current);
-    if (e.key === "ArrowRight" && carols[i + 1]) location.replace(`#/carol/${carols[i + 1].n}`);
-    if (e.key === "ArrowLeft" && carols[i - 1]) location.replace(`#/carol/${carols[i - 1].n}`);
-    if (e.key === "Escape") $("backBtn").click();
+    if (current && e.key === "Escape") $("backBtn").click();
   });
 
   // ---------- Keep screen awake while reading ----------
