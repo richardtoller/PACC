@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a1f2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PACC Carols">
+<title>PACC Carols</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Library -->
+<section id="library" class="screen">
+  <header class="bar">
+    <h1>PACC Carols</h1>
+    <button id="themeBtn" class="icon-btn" aria-label="Toggle dark mode" title="Dark mode">◐</button>
+  </header>
+  <div class="search-wrap">
+    <input id="search" type="search" inputmode="search" autocomplete="off"
+           placeholder="Search by number, title or words" aria-label="Search carols">
+  </div>
+  <ul id="list" class="list"></ul>
+  <p id="empty" class="empty" hidden>No carols match.</p>
+</section>
+
+<!-- Score viewer -->
+<section id="viewer" class="screen" hidden>
+  <header class="bar viewer-bar">
+    <button id="backBtn" class="icon-btn" aria-label="Back to list">‹</button>
+    <h2 id="scoreTitle"></h2>
+    <button id="zoomOut" class="icon-btn" aria-label="Zoom out">−</button>
+    <button id="zoomIn" class="icon-btn" aria-label="Zoom in">+</button>
+  </header>
+  <div id="scroller" class="scroller">
+    <div id="pages" class="pages"></div>
+    <nav class="carol-nav">
+      <button id="prevBtn" class="nav-btn"></button>
+      <button id="nextBtn" class="nav-btn"></button>
+    </nav>
+  </div>
+</section>
+
+<script src="carols.js"></script>
+<script src="page-sizes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
