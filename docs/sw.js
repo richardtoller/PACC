@@ -1,5 +1,7 @@
 // Offline support: cache the app shell and every score page.
-const CACHE = "pacc-carols-v3";
+// The app's own files (HTML/JS/CSS) are fetched fresh when online, so updates
+// appear on the next open; score images are served from the cache.
+const CACHE = "pacc-carols-v4";
 const FILES = [
   "./", "index.html", "style.css", "app.js", "carols.js", "page-sizes.js", "manifest.json",
   "icon.svg", "icon-192.png", "icon-512.png",
@@ -58,8 +60,18 @@ const FILES = [
   "pages/p53.png"
 ];
 
+// Fetch bypassing the browser's HTTP cache, so a new version never re-caches stale files.
+const fresh = (url) => fetch(new Request(url, { cache: "reload" }));
+
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(CACHE)
+      .then((c) => Promise.all(FILES.map((f) => fresh(f).then((res) => {
+        if (!res.ok) throw new Error(`${f}: ${res.status}`);
+        return c.put(f, res);
+      }))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", (e) => {
@@ -70,16 +82,31 @@ self.addEventListener("activate", (e) => {
   );
 });
 
-// Cache first, falling back to the network (and caching what it returns).
+const save = (req, res) => {
+  if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+  return res;
+};
+
 self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET") return;
-  e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request).then((res) => {
-      if (res.ok && new URL(e.request.url).origin === location.origin) {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copy));
-      }
-      return res;
-    }))
-  );
+  const url = new URL(e.request.url);
+  if (e.request.method !== "GET" || url.origin !== location.origin) return;
+
+  if (url.pathname.includes("/pages/")) {
+    // Score images: cache first.
+    e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => save(e.request, res))));
+    return;
+  }
+
+  // App files: network first (skipping the HTTP cache), falling back to the
+  // cache if offline or if the network takes longer than 3 seconds.
+  e.respondWith(new Promise((resolve) => {
+    let done = false;
+    const fromCache = () => caches.match(e.request, { ignoreSearch: true })
+      .then((hit) => hit || caches.match("index.html"));
+    const timer = setTimeout(() => fromCache().then((hit) => { if (hit && !done) { done = true; resolve(hit); } }), 3000);
+    fetch(e.request, { cache: "no-cache" })
+      .then((res) => save(e.request, res))
+      .then((res) => { if (!done) { done = true; clearTimeout(timer); resolve(res); } })
+      .catch(() => fromCache().then((hit) => { if (!done) { done = true; clearTimeout(timer); resolve(hit || Response.error()); } }));
+  }));
 });

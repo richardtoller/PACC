@@ -196,7 +196,17 @@
 
   // ---------- Offline ----------
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
+      .then((reg) => reg.update()).catch(() => {});
+    // When a new version takes over, reload once so it is used straight away
+    // (but not while a score is open, so nobody loses their place mid-carol).
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || reloaded) return;
+      reloaded = true;
+      if (!current) location.reload();
+    });
   }
 
   route();
